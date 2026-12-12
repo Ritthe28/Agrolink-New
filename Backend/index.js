@@ -16,7 +16,7 @@ app.use(express.json());
 
 // Report whether the API server is running.
 app.get("/", (req, res) => {
-  res.json({ success: true, message: "Server is running" });
+  res.send("huehue");
 });
 
 app.use("/api/users", authRouter);
