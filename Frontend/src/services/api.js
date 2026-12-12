@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const apiUrl = import.meta.env.VITE_API_URL?.trim() || "http://localhost:4000/api";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+  baseURL: /^https?:\/\/[^/?#]+\/*$/i.test(apiUrl)
+    ? apiUrl.replace(/\/+$/, "") + "/api"
+    : apiUrl
 });
 
 // Add the saved token to outgoing API requests.
