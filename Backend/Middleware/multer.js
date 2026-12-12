@@ -1,6 +1,5 @@
 import multer from "multer";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 // Accept only JPG and PNG product images.
 const fileFilter = (req, file, cb) => {
@@ -14,7 +13,8 @@ const fileFilter = (req, file, cb) => {
 };
 
 const upload = multer({
-  dest: fileURLToPath(new URL("../tmp/", import.meta.url)),
+  // Disk storage defaults to the writable OS temp directory.
+  storage: multer.diskStorage({}),
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 }
 });
